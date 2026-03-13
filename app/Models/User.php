@@ -11,6 +11,7 @@ use Laravel\Fortify\TwoFactorAuthenticatable;
 use Laravel\Jetstream\HasProfilePhoto;
 use Laravel\Jetstream\HasTeams;
 use Laravel\Sanctum\HasApiTokens;
+use App\Models\Snippet;
 
 class User extends Authenticatable
 {
@@ -67,5 +68,14 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+
+    public function snippets(){
+        return $this->hasMany(Snippet::class);
+    }
+
+    public function projets()
+    {
+        return $this->hasMany(Projet::class);
     }
 }
